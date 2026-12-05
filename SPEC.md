@@ -1,14 +1,19 @@
-# Garmin Trainer — spécifications produit et architecture
+# Garmin Trainer — PRD d’initiative
 
-> **Statut :** brouillon de cadrage à valider
-> **Version :** 0.1 — 22 octobre 2026
-> **Périmètre :** MVP single-user, hébergé dans le cloud. Aucun code d’application n’est inclus dans ce document.
+> **Statut :** brouillon en cours de facilitation
+> **Périmètre :** initiative Garmin Trainer, du premier MVP aux évolutions explicitement différées.
 
-## 1. Vision
+## Document purpose
 
-Garmin Trainer est un coach d’endurance personnel consulté le matin. Il aide l’utilisateur à progresser vers un objectif de long terme en proposant une séance adaptée aux données Garmin récentes, à l’historique d’entraînement et aux retours subjectifs de l’utilisateur. Il doit favoriser une progression prudente et signaler les situations où il vaut mieux alléger ou interrompre l’entraînement.
+Ce PRD aide la propriétaire du produit à prendre les décisions de périmètre et de priorité, puis Sofia (Product Owner) et les futurs développeurs à découper et construire l’initiative. Il transforme l’intention produit en résultats et capacités vérifiables; il ne prescrit pas l’architecture détaillée ni les histoires d’implémentation.
 
-Le produit complète Garmin Connect : il apporte une recommandation et un accompagnement conversationnel, sans chercher à remplacer ses tableaux de bord.
+Il s’appuie sur l’ancienne version de `SPEC.md`, `ROADMAP.md`, l’inventaire brownfield [`current-state-inventory.md`](_bmad-output/initiative-garmin-trainer-refactor/architecture-garmin-trainer/current-state-inventory.md) et l’initiative [`initiative-garmin-trainer-refactor.md`](_bmad-output/initiative-garmin-trainer-refactor/initiative-garmin-trainer-refactor.md). Ces documents restent les sources de détail opérationnel et d’état courant; ce PRD fixe la direction produit et les frontières de l’initiative.
+
+## Vision
+
+Garmin Trainer est un coach d’endurance personnel consulté le matin. Il transforme l’objectif sportif de long terme, les données Garmin récemment synchronisées et les retours après entraînement en une séance du jour mieux adaptée à l’état de forme. Sa valeur par rapport à Garmin Connect est de relier ces signaux à une décision d’entraînement claire, plutôt que d’ajouter un autre tableau de bord.
+
+Le produit favorise une progression prudente : un retour signalant douleur, blessure ou fatigue inhabituelle doit pouvoir infléchir la recommandation suivante, jusqu’au repos lorsque c’est approprié. La séance reste une proposition, et Garmin Trainer ne diagnostique ni ne traite une blessure ou une maladie. Le chat avec mémoire persistante demeure différé; il ne fait pas partie du premier résultat utile.
 
 ## 2. Utilisateur et contexte
 
