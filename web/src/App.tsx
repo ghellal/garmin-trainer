@@ -206,20 +206,33 @@ export default function App() {
         )}
 
         {user?.emailVerified && (
-          <div className="notice">
-            <h2>Signed in as {user.email}</h2>
-            {identity && <p className="success">API identity verified: {identity.uid}</p>}
-            {apiError && <p className="error">{apiError}</p>}
-            {!identity && !apiError && <p>Checking the authenticated API…</p>}
-              <button
-                className="secondary-button"
-                onClick={() => {
-                  if (firebaseAuth) void signOut(firebaseAuth);
-                }}
-              >
-                Sign out
-              </button>
-          </div>
+          <section className="home" aria-label="Home">
+            <h2>Home</h2>
+            <dl className="status-list">
+              <div>
+                <dt>Account</dt>
+                <dd>{user.email}</dd>
+              </div>
+              <div>
+                <dt>API</dt>
+                <dd>
+                  {identity && <span className="success">Connected</span>}
+                  {apiError && <span className="error">{apiError}</span>}
+                  {!identity && !apiError && <span>Checking…</span>}
+                </dd>
+              </div>
+            </dl>
+            <p className="home-empty">No training plan yet. Coaching features come next.</p>
+            <button
+              className="secondary-button"
+              onClick={() => {
+                if (firebaseAuth) void signOut(firebaseAuth);
+              }}
+              type="button"
+            >
+              Sign out
+            </button>
+          </section>
         )}
 
         {message && <p className="message" role="status">{message}</p>}
